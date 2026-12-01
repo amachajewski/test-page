@@ -1,0 +1,197 @@
+/* ==========================================================================
+   I ♥ NY theme — white / black / red, per "Quiz design" deck (Option 1)
+   Appended after the original Tailwind build; overrides colours, buttons
+   and motion. Fonts, copy and layout utilities are untouched.
+   ========================================================================== */
+
+:root {
+  --ilny-red: #EE2722;          /* sign heart (graphic), official */
+  --ilny-red-ui: #D41D1A;       /* buttons, accents, red text — 4.8:1 on page bg, 5.3:1 under white text */
+  --ilny-red-ui-hover: #B91815;
+  --ilny-red-ui-active: #9E1411;
+  --ilny-red-tint: #FDEDEC;
+  --ilny-error: #A8140F;        /* validation text — 6.6:1 on cards */
+  --ilny-ink: #000;
+  --ilny-bg: #F5F4F3;           /* main page background */
+  --ilny-card: #EAE9E7;          /* warm, same luminance as the previous #E9E9EA */
+  --ilny-answer: #F7F7F5;        /* warm, same luminance as the previous #F6F7F8 */
+  --ilny-muted: #55585C;        /* secondary text — 5.9:1 on cards */
+  --ilny-heading-font: "Stack Sans Headline Variable", sans-serif; /* the original heading face */
+  --ilny-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---------- type: original fonts (Manrope + Stack Sans Headline) are kept as built ---------- */
+body { color: var(--ilny-ink); background: var(--ilny-bg); }
+
+/* ---------- surfaces ---------- */
+.bg-gray-100 { background-color: var(--ilny-bg); }
+.bg-gray-400 { background-color: var(--ilny-card); }
+.bg-gray-50 { background-color: #fff; }
+.rounded-3xl { border-radius: 2rem; }
+.border-gray-400 { border-color: #CFD0D3; }
+.border-gray-700\/20 { border-color: rgb(0 0 0 / .14); }
+
+/* ---------- colour utilities (green → red / black) ---------- */
+.text-green-400, .text-green-450, .text-green-500, .text-green-600 { color: var(--ilny-red-ui); }
+.text-yellow-400 { color: var(--ilny-ink); }
+.text-red-400 { color: var(--ilny-error); }
+.text-gray-700 { color: var(--ilny-muted); }
+.text-gray-800, .text-gray-900 { color: var(--ilny-ink); }
+.bg-green-400 { background-color: var(--ilny-red-ui); color: #fff; }
+.outline-green-400, .outline-yellow-400 { outline-color: var(--ilny-red-ui); }
+.outline-red-400 { outline-color: var(--ilny-error); }
+.hover\:text-gray-700:hover { color: var(--ilny-red-ui); }
+
+/* focus: one strong, consistent ring everywhere */
+.focus-visible\:outline-green-400:focus-visible { outline-color: var(--ilny-ink); }
+.focus-visible\:ring-green-400:focus-visible { --tw-ring-color: var(--ilny-ink); }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--ilny-ink);
+  outline-offset: 3px;
+}
+input:focus-visible { outline-offset: 2px; }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; } /* programmatic focus target for screen readers */
+
+/* thin line just under the descenders: no skip-ink notches around p, y, g */
+a.underline { text-decoration-thickness: max(1px, .07em); text-underline-offset: .3em; text-decoration-skip-ink: none; }
+a.underline:hover { color: var(--ilny-red-ui); }
+hr { border-color: rgb(0 0 0 / .12); }
+
+/* ---------- buttons (AppButton, scoped) ---------- */
+.btn[data-v-dbf3ceeb] {
+  border-radius: .75rem;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s var(--ilny-ease);
+}
+.btn[data-v-dbf3ceeb]:focus-visible { outline: 3px solid var(--ilny-ink); outline-offset: 3px; }
+.btn[data-v-dbf3ceeb] svg path[stroke="#0A1600"] { stroke: currentColor; }
+.btn[data-v-dbf3ceeb] svg { transition: translate .2s var(--ilny-ease); }
+
+.btn--default[data-v-dbf3ceeb] { background-color: var(--ilny-red-ui); color: #fff; }
+.btn--default[data-v-dbf3ceeb]:hover { background-color: var(--ilny-red-ui-hover); box-shadow: 0 6px 18px -8px rgb(212 29 26 / .7); }
+.btn--default[data-v-dbf3ceeb]:active { background-color: var(--ilny-red-ui-active); box-shadow: none; }
+.btn--default[data-v-dbf3ceeb][disabled] { background-color: #8C8E92; box-shadow: none; cursor: progress; }
+
+.btn--secondary[data-v-dbf3ceeb] { background-color: #fff; border-color: var(--ilny-red-ui); color: var(--ilny-ink); }
+.btn--secondary[data-v-dbf3ceeb]:hover { background-color: var(--ilny-red-tint); border-color: var(--ilny-red-ui-hover); }
+.btn--secondary[data-v-dbf3ceeb]:active { background-color: #FAD9D7; border-color: var(--ilny-red-ui-active); }
+
+.btn--link[data-v-dbf3ceeb] { color: var(--ilny-ink); }
+.btn--link[data-v-dbf3ceeb]:hover { color: var(--ilny-red-ui); }
+
+.btn--label[data-v-dbf3ceeb] { background-color: var(--ilny-red-ui); color: #fff; padding: 6px 12px 6px 14px; border-radius: .6rem; }
+.btn--label[data-v-dbf3ceeb]:hover { background-color: var(--ilny-red-ui-hover); }
+.btn--label[data-v-dbf3ceeb]:focus-visible { outline: 3px solid var(--ilny-ink); }
+
+/* answers: deck greys, selected = red frame + a heart badge on the corner (not colour alone).
+   Selected and unselected answers keep exactly the same box size. */
+.btn--answer[data-v-dbf3ceeb] { position: relative; background-color: var(--ilny-answer); }
+.btn--answer[data-v-dbf3ceeb]:not(.btn--selected):hover { background-color: #fff; border-color: #C9CACD; }
+.btn--answer.btn--selected[data-v-dbf3ceeb] {
+  background-color: #fff;
+  border-color: var(--ilny-red-ui);
+  padding: 15px 10px; /* the original dropped to 13px on selection, which shrank the box */
+}
+button.btn--answer.btn--selected[data-v-dbf3ceeb] { animation: none; } /* no scale bounce */
+.btn--answer.btn--selected[data-v-dbf3ceeb]::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  inset-inline-end: -7px;
+  width: 22px;
+  height: 19px;
+  background-color: var(--ilny-red-ui);
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M12 21s-1-.6-2.5-1.7C5.3 16.4 0 12.1 0 6.6 0 3 2.8 0 6.4 0 8.6 0 10.7 1.1 12 2.9 13.3 1.1 15.4 0 17.6 0 21.2 0 24 3 24 6.6c0 5.5-5.3 9.8-9.5 12.7C13 20.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 21'%3E%3Cpath d='M12 21s-1-.6-2.5-1.7C5.3 16.4 0 12.1 0 6.6 0 3 2.8 0 6.4 0 8.6 0 10.7 1.1 12 2.9 13.3 1.1 15.4 0 17.6 0 21.2 0 24 3 24 6.6c0 5.5-5.3 9.8-9.5 12.7C13 20.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .btn--answer.btn--selected[data-v-dbf3ceeb] { border-color: Highlight; }
+  .btn--answer.btn--selected[data-v-dbf3ceeb]::after { background-color: Highlight; forced-color-adjust: none; }
+}
+
+/* ---------- quiz card & inputs ---------- */
+.ilny-card { background-color: var(--ilny-card); }
+.ilny-card input { border: 2px solid transparent; transition: border-color .15s ease; }
+.ilny-card input:hover { border-color: #C9CACD; }
+.ilny-card input:focus-visible { border-color: var(--ilny-ink); outline: none; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ilny-ink); }
+.ilny-card input[aria-invalid="true"] { border-color: var(--ilny-error); }
+.haq-tooltip.v-popper--theme-tooltip .v-popper__inner { background: var(--ilny-ink); border-radius: .875rem; }
+
+/* ---------- layout hooks (no layout changes, only stacking & clipping) ---------- */
+.ilny-root { overflow: hidden; overflow: clip; }
+/* .ilny-art stays unpositioned so the language picker and back links remain clickable above it */
+.ilny-content { position: relative; z-index: 1; }
+
+/* intro headline: inside the heart on desktop, in the text column on mobile */
+.ilny-heart-title { font-weight: 400; color: var(--ilny-ink); }
+.ilny-hl { display: block; font-weight: 700; color: var(--ilny-red-ui); }
+
+@media (min-width: 1024px) {
+  html.ilny-title-overflow .ilny-col-title.lg\:hidden { display: block; }
+}
+
+/* quiz: the sign never moves between questions, whatever the card's height */
+@media (max-width: 1023.98px) {
+  .ilny-root:has(ilny-sign[mode="quiz"]) { grid-template-rows: auto 1fr; }
+}
+@media (min-width: 1024px) {
+  .ilny-root:has(ilny-sign[mode="quiz"]) > .ilny-art { align-self: start; position: sticky; top: 5rem; height: calc(100dvh - 10rem); }
+}
+
+/* results: the sign stays centred in the window while the results scroll */
+@media (min-width: 1024px) {
+  .ilny-root:has(ilny-sign[mode="result"]) > .ilny-art { align-self: start; position: sticky; top: 5rem; height: calc(100dvh - 10rem); }
+  ilny-sign[mode="result"] { max-width: calc((100dvh - 10rem) * 816 / 760); }
+}
+
+/* summary page: small sign in the free top corner (desktop) */
+ilny-sign[mode="deco"] { position: absolute; top: 34px; inset-inline-end: 48px; width: 118px; display: none; }
+@media (min-width: 1024px) { ilny-sign[mode="deco"] { display: block; } }
+@media (min-width: 1280px) { ilny-sign[mode="deco"] { inset-inline-end: 88px; } }
+
+/* hover/focus on "Start my heart check-in" pours a little red into the heart */
+.ilny-root:has(.btn--default:hover) ilny-sign[mode="intro"],
+.ilny-root:has(.btn--default:focus-visible) ilny-sign[mode="intro"] { --ilny-tease: 1; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn--default[data-v-dbf3ceeb]:hover { transform: translateY(-1px); }
+  .btn--default[data-v-dbf3ceeb]:active { transform: translateY(0); }
+  .btn[data-v-dbf3ceeb]:hover svg.rtl-flip { translate: 3px 0; }
+  [dir="rtl"] .btn[data-v-dbf3ceeb]:hover svg.rtl-flip { translate: -3px 0; }
+  .btn--answer.btn--selected[data-v-dbf3ceeb]::after { animation: ilny-heart-pop .45s cubic-bezier(.34, 1.56, .64, 1) both; }
+
+  /* intro text column eases in after the sign */
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > * { animation: ilny-rise .8s var(--ilny-ease) both; }
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > :nth-child(1) { animation-delay: .35s; }
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > :nth-child(2) { animation-delay: .45s; }
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > :nth-child(3) { animation-delay: .55s; }
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > :nth-child(4) { animation-delay: .65s; }
+  .ilny-root:has(ilny-sign[mode="intro"]) .ilny-content > div > :nth-child(n+5) { animation-delay: .75s; }
+
+  /* question card: a touch slower and direction-aware */
+  .quiz-card-enter-active { transition: opacity .32s ease, transform .42s var(--ilny-ease); }
+  .quiz-card-leave-active { transition: opacity .16s ease, transform .2s ease-in; }
+  .quiz-card-enter-from { opacity: 0; transform: translateX(28px); }
+  .quiz-card-leave-to { opacity: 0; transform: translateX(-20px); }
+  [dir="rtl"] .quiz-card-enter-from { transform: translateX(-28px); }
+  [dir="rtl"] .quiz-card-leave-to { transform: translateX(20px); }
+}
+/* intro <-> first question: the text fades as usual but the sign column stays put;
+   the sign itself glides from one layout to the other (see ilny-sign.js) */
+@media (prefers-reduced-motion: no-preference) {
+  html.ilny-handoff .page-leave-active { transition-duration: .3s; }
+  html.ilny-handoff .page-leave-to,
+  html.ilny-handoff .page-enter-from { opacity: 1; transform: none; }
+  html.ilny-handoff .page-leave-active > :not(.ilny-art),
+  html.ilny-handoff .page-enter-active > :not(.ilny-art) { transition: opacity .25s, transform .25s; }
+  html.ilny-handoff .page-leave-to > :not(.ilny-art) { opacity: 0; transform: translateY(-8px); }
+  html.ilny-handoff .page-enter-from > :not(.ilny-art) { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes ilny-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ilny-heart-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[data-v-dbf3ceeb], .btn[data-v-dbf3ceeb] svg { transition: none; }
+  .btn--answer.btn--selected[data-v-dbf3ceeb] { animation: none; }
+}
